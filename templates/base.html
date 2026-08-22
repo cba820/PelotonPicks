@@ -17,7 +17,7 @@
   <nav class="navbar navbar-expand-lg navbar-dark tdf-navbar sticky-top">
     <div class="container">
       <a class="navbar-brand fw-bold" href="{{ url_for('main.dashboard') }}">
-        <span class="brand-dot"></span> Predicciones DRAFT <span class="text-warning">TDF</span> 2026
+        <span class="brand-dot"></span> Archivo <span class="text-warning">TDF</span> 2026
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
         <span class="navbar-toggler-icon"></span>
@@ -39,6 +39,9 @@
           <li class="nav-item d-flex align-items-center me-3 text-white-50">
             <i class="bi bi-person-circle me-1"></i> {{ current_user.username }}
           </li>
+          <li class="nav-item me-3"><a class="btn btn-sm btn-danger fw-semibold" href="{{ url_for('vuelta.dashboard') }}">
+            <i class="bi bi-arrow-left"></i> Volver a La Vuelta
+          </a></li>
           <li class="nav-item"><a class="btn btn-sm btn-outline-light" href="{{ url_for('auth.logout') }}">Salir</a></li>
         </ul>
         {% endif %}
@@ -49,6 +52,17 @@
   {% if current_user.is_authenticated %}{% block subnav %}{% endblock %}{% endif %}
 
   <main class="container py-4">
+    <div class="alert alert-secondary d-flex align-items-center gap-2" role="alert">
+      <i class="bi bi-archive-fill fs-5"></i>
+      <div>
+        <strong>Competencia archivada.</strong> Estás viendo el histórico del Tour
+        de France 2026 en modo solo consulta: etapas, apuestas, resultados y
+        puntos se conservan tal cual quedaron. Los participantes no ven estas
+        pantallas. La competencia activa es
+        <a href="{{ url_for('vuelta.dashboard') }}">La Vuelta a España 2026</a>.
+      </div>
+    </div>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for category, message in messages %}
         <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
