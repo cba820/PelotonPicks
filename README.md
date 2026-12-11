@@ -1,7 +1,9 @@
-# La Vuelta 2026 Predictions
+# PelotonPicks 🚴
 
-[![CI](https://github.com/cba820/Tour-De-France-Apuestas/actions/workflows/ci.yml/badge.svg)](https://github.com/cba820/Tour-De-France-Apuestas/actions/workflows/ci.yml)
-[![Deploy](https://github.com/cba820/Tour-De-France-Apuestas/actions/workflows/deploy.yml/badge.svg)](https://github.com/cba820/Tour-De-France-Apuestas/actions/workflows/deploy.yml)
+**A cycling prediction game for friends: pick stage winners and jersey holders of the Grand Tours.**
+
+[![CI](https://github.com/cba820/PelotonPicks/actions/workflows/ci.yml/badge.svg)](https://github.com/cba820/PelotonPicks/actions/workflows/ci.yml)
+[![Deploy](https://github.com/cba820/PelotonPicks/actions/workflows/deploy.yml/badge.svg)](https://github.com/cba820/PelotonPicks/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/flask-3.0-000000?logo=flask&logoColor=white)
@@ -16,8 +18,8 @@ The previous round, the **Tour de France 2026**, is **archived**: its data is ke
 intact and its screens are still available, to admins only
 (see [Tour de France archive](#tour-de-france-2026-archive)).
 
-> The repository name keeps "Tour de France" for historical reasons: the project
-> started with the Tour and now runs La Vuelta. The user interface is in Spanish.
+> PelotonPicks started as a Tour de France 2026 game and now runs La Vuelta 2026.
+> The user interface is in Spanish.
 
 ## Contents
 
@@ -228,8 +230,8 @@ instance/tdf.db         SQLite database (created automatically, not versioned)
 Requirements: Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/cba820/Tour-De-France-Apuestas.git
-cd Tour-De-France-Apuestas
+git clone https://github.com/cba820/PelotonPicks.git
+cd PelotonPicks
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows:     .venv\Scripts\activate

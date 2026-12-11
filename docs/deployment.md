@@ -44,7 +44,7 @@ Never commit the `.pem` file; `*.pem` is in `.gitignore`.
 
 ```bash
 sudo dnf install -y git
-git clone https://github.com/cba820/Tour-De-France-Apuestas.git TDF_apuestas
+git clone https://github.com/cba820/PelotonPicks.git TDF_apuestas
 cd TDF_apuestas
 bash deploy/setup.sh
 ```
