@@ -12,6 +12,9 @@ instance/
 *.sqlite3
 *.db.bak
 *.bak
+*.db-journal
+*.db-wal
+*.db-shm
 
 # ── Python ─────────────────────────────────────────────────────────────
 __pycache__/
@@ -22,12 +25,23 @@ venv/
 env/
 ENV/
 *.egg-info/
+build/
+dist/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ── Configuración local de herramientas ────────────────────────────────
+.claude/
 
 # ── Sistema operativo / editores ───────────────────────────────────────
 .DS_Store
 Thumbs.db
+desktop.ini
 .idea/
 .vscode/
 *.swp
+*~
