@@ -5,6 +5,17 @@ name: Deploy to EC2
 on:
   push:
     branches: [ main ]
+    # Cambios que no afectan a la app en el servidor no despliegan.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.github/workflows/ci.yml'
+      - 'tests/**'
+      - 'requirements-dev.txt'
+      - 'pyproject.toml'
+      - '.gitignore'
+      - '.editorconfig'
   workflow_dispatch:
 
 # Evita despliegues solapados si se hacen varios push seguidos.
