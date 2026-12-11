@@ -1,0 +1,39 @@
+# Tool configuration only (pytest and ruff). The application is not packaged
+# and is installed on the server from requirements.txt, never from this file.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = [
+    "error::pytest.PytestUnraisableExceptionWarning",
+]
+
+[tool.ruff]
+# The production server (Amazon Linux 2023) ships Python 3.9.
+target-version = "py39"
+line-length = 100
+extend-exclude = ["instance"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Application code deployed to the live server is linted as is: reordering its
+# imports (some are deliberately lazy to avoid circular imports) or dropping an
+# unused import would redeploy the app for no functional change.
+"tdf/**" = ["I001"]
+"vuelta/**" = ["I001"]
+"scripts/**" = ["I001"]
+"tdf/scoring.py" = ["F401"]
+"tdf/seed.py" = ["F401"]
+# One-off maintenance scripts from the Tour de France round, kept verbatim.
+"add_riders.py" = ["E501", "F401", "B904"]
+"auto_update_stage.py" = ["E501", "F401", "B904"]
+"extend_voting_stage4.py" = ["E501", "F401", "B904"]
+"insert_stage3_results.py" = ["E501", "F401", "B904"]
+"reopen_voting.py" = ["E501", "F401", "B904"]
+"update_stage_results.py" = ["E501", "F401", "B904"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "tdf", "vuelta"]
